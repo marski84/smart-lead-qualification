@@ -1,8 +1,5 @@
 package org.grow.smartleadqualification.leads;
 
-import java.util.Arrays;
-import java.util.List;
-
 class LeadConverter {
 
     public static LeadReportDto toReportDto(Lead lead) {
@@ -15,17 +12,13 @@ class LeadConverter {
         );
     }
 
-    public static Lead fromQualifier(Long messageId, String lead) {
-        List<String> paramList = Arrays.stream(lead.split(";", 5))
-                .map(String::trim)
-                .toList();
-
+    public static Lead fromNewLeadDto(Long messageId, NewLeadDto newLead) {
         return Lead.builder()
                 .messageId(messageId)
-                .title(paramList.get(1))
-                .type(LeadType.getLeadType(paramList.get(2)))
-                .urgency(Urgency.getUrgency(paramList.get(3)))
-                .summary(paramList.getLast())
+                .title(newLead.title())
+                .type(LeadType.getLeadType(newLead.type()))
+                .urgency(Urgency.getUrgency(newLead.urgency()))
+                .summary(newLead.summary())
                 .build();
     }
 }

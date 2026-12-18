@@ -11,8 +11,8 @@ public class LeadFacade {
     private final LeadCommandService leadCommandService;
     private final LeadQueryService leadQueryService;
 
-    public void registerLead(Long messageId, String qualifierData) {
-        leadCommandService.saveLead(messageId, qualifierData);
+    public void registerLead(Long messageId, NewLeadDto newLead) {
+        leadCommandService.saveLead(messageId, newLead);
     }
 
     public LeadReportDto getLeadById(Long id) {
