@@ -34,3 +34,12 @@ spring:
       audio:
         speech: none
         transcription: none
+  cloud:
+    aws:
+      region:
+        static: eu-central-1
+      credentials:
+        access-key: test
+        secret-key: test
+      sqs:
+        endpoint: http://localhost:14566
