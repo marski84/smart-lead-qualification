@@ -175,9 +175,14 @@ Two settings in `compose.yaml` must stay in sync with `application.yaml`:
 
 ```bash
 docker compose logs localstack | grep "SQS queues created"
-docker exec slq-localstack awslocal sqs list-queues
+docker exec -e AWS_ACCESS_KEY_ID=test -e AWS_SECRET_ACCESS_KEY=test slq-localstack \
+  aws --endpoint-url=http://localhost:4566 sqs list-queues
 curl -s http://localhost:14566/_localstack/health
 ```
+
+Inside the container, use the plain `aws` CLI with `--endpoint-url=http://localhost:4566`, not `awslocal`. `awslocal`
+takes its endpoint from `LOCALSTACK_HOST` (host port `14566`), which is not reachable from inside the container. It is
+also deprecated in favor of `lstk aws`.
 
 The queue list should contain `lead-qualification` and `lead-qualification-dlq`, with URLs on port `14566`.
 
