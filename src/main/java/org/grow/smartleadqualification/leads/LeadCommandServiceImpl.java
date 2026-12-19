@@ -10,8 +10,8 @@ class LeadCommandServiceImpl implements LeadCommandService {
     private final LeadRepository leadRepository;
 
     @Override
-    public Lead saveLead(String lead) {
-        Lead newLead = LeadConverter.fromQualifier(lead);
-        return leadRepository.save(newLead);
+    public Lead saveLead(Long messageId, NewLeadDto newLead) {
+        Lead lead = LeadConverter.fromNewLeadDto(messageId, newLead);
+        return leadRepository.save(lead);
     }
 }

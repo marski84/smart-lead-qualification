@@ -3,9 +3,9 @@ package org.grow.smartleadqualification.messages;
 interface MessageCommandService {
 
     /**
-     * Zapisuje nową wiadomość ze statusem PENDING.
+     * Saves new message with PENDING status.
      *
-     * @return id zapisanej wiadomości
+     * @return id of saved message
      */
     Long storeMessage(InboundMessageDto inboundMessageDto);
 }

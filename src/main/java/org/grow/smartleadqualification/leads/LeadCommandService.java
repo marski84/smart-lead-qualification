@@ -1,5 +1,5 @@
 package org.grow.smartleadqualification.leads;
 
 interface LeadCommandService {
-    Lead saveLead(String lead);
+    Lead saveLead(Long messageId, NewLeadDto newLead);
 }
