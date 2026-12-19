@@ -43,3 +43,5 @@ spring:
         secret-key: test
       sqs:
         endpoint: http://localhost:14566
+        # Queues are created by infrastructure (docker/localstack/init-sqs.sh), never by the application
+        queue-not-found-strategy: fail
